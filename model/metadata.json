@@ -1,0 +1,222 @@
+{
+  "version": "1.0",
+  "model_name": "layoff_risk_mlp",
+  "input_dim": 46,
+  "output_dim": 3,
+  "class_labels": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "model_features": [
+    "Age",
+    "Years_of_Experience",
+    "Human_Interaction_Level",
+    "Number_of_AI_Tools_Used",
+    "AI_Usage_Hours_Per_Week",
+    "Tasks_Automated_Percentage",
+    "AI_Training_Hours",
+    "Education_Level_High School",
+    "Education_Level_Master's",
+    "Education_Level_PhD",
+    "Industry_Finance",
+    "Industry_Healthcare",
+    "Industry_IT",
+    "Industry_Logistics",
+    "Industry_Manufacturing",
+    "Industry_Retail",
+    "Industry_Telecom",
+    "Job_Role_Accountant",
+    "Job_Role_Auditor",
+    "Job_Role_Data Analyst",
+    "Job_Role_Dispatcher",
+    "Job_Role_Financial Analyst",
+    "Job_Role_Health Analyst",
+    "Job_Role_Inventory Analyst",
+    "Job_Role_ML Engineer",
+    "Job_Role_Medical Assistant",
+    "Job_Role_Network Engineer",
+    "Job_Role_Nurse",
+    "Job_Role_Operations Analyst",
+    "Job_Role_Operator",
+    "Job_Role_Production Supervisor",
+    "Job_Role_Quality Engineer",
+    "Job_Role_Research Assistant",
+    "Job_Role_Sales Associate",
+    "Job_Role_Software Engineer",
+    "Job_Role_Store Manager",
+    "Job_Role_Supply Chain Analyst",
+    "Job_Role_Support Specialist",
+    "Job_Role_Teacher",
+    "Job_Role_Warehouse Manager",
+    "Company_Size_Medium",
+    "Company_Size_Small",
+    "Job_Level_Mid",
+    "Job_Level_Senior",
+    "AI_Adoption_Level_Low",
+    "AI_Adoption_Level_Medium"
+  ],
+  "preprocessing": {
+    "type": "one_hot_encoding",
+    "scaler_path": null,
+    "note": "Preprocessed raw features using dynamic one-hot mapping."
+  },
+  "features": [
+    {
+      "name": "Age",
+      "type": "numeric",
+      "label": "Age",
+      "min": 21.0,
+      "max": 60.0,
+      "default": 40.4,
+      "step": 1.0
+    },
+    {
+      "name": "Years_of_Experience",
+      "type": "numeric",
+      "label": "Years Of Experience",
+      "min": 0.0,
+      "max": 32.0,
+      "default": 7.3,
+      "step": 1.0
+    },
+    {
+      "name": "Human_Interaction_Level",
+      "type": "numeric",
+      "label": "Human Interaction Level",
+      "min": 20.0,
+      "max": 99.0,
+      "default": 60.1,
+      "step": 1.0
+    },
+    {
+      "name": "Number_of_AI_Tools_Used",
+      "type": "numeric",
+      "label": "Number Of Ai Tools Used",
+      "min": 0.0,
+      "max": 10.0,
+      "default": 2.5,
+      "step": 1.0
+    },
+    {
+      "name": "AI_Usage_Hours_Per_Week",
+      "type": "numeric",
+      "label": "Ai Usage Hours Per Week",
+      "min": 0.0,
+      "max": 30.0,
+      "default": 6.8,
+      "step": 1.0
+    },
+    {
+      "name": "Tasks_Automated_Percentage",
+      "type": "numeric",
+      "label": "Tasks Automated Percentage",
+      "min": 4.0,
+      "max": 93.0,
+      "default": 37.2,
+      "step": 1.0
+    },
+    {
+      "name": "AI_Training_Hours",
+      "type": "numeric",
+      "label": "Ai Training Hours",
+      "min": 0.0,
+      "max": 79.0,
+      "default": 12.6,
+      "step": 1.0
+    },
+    {
+      "name": "Education_Level",
+      "type": "categorical",
+      "label": "Education Level",
+      "options": [
+        "Bachelor's",
+        "High School",
+        "Master's",
+        "PhD"
+      ],
+      "default": "Bachelor's"
+    },
+    {
+      "name": "Industry",
+      "type": "categorical",
+      "label": "Industry",
+      "options": [
+        "Education",
+        "Finance",
+        "Healthcare",
+        "IT",
+        "Logistics",
+        "Manufacturing",
+        "Retail",
+        "Telecom"
+      ],
+      "default": "Telecom"
+    },
+    {
+      "name": "Job_Role",
+      "type": "categorical",
+      "label": "Job Role",
+      "options": [
+        "Academic Coordinator",
+        "Accountant",
+        "Auditor",
+        "Data Analyst",
+        "Dispatcher",
+        "Financial Analyst",
+        "Health Analyst",
+        "Inventory Analyst",
+        "ML Engineer",
+        "Medical Assistant",
+        "Network Engineer",
+        "Nurse",
+        "Operations Analyst",
+        "Operator",
+        "Production Supervisor",
+        "Quality Engineer",
+        "Research Assistant",
+        "Sales Associate",
+        "Software Engineer",
+        "Store Manager",
+        "Supply Chain Analyst",
+        "Support Specialist",
+        "Teacher",
+        "Warehouse Manager"
+      ],
+      "default": "Nurse"
+    },
+    {
+      "name": "Company_Size",
+      "type": "categorical",
+      "label": "Company Size",
+      "options": [
+        "Large",
+        "Medium",
+        "Small"
+      ],
+      "default": "Medium"
+    },
+    {
+      "name": "Job_Level",
+      "type": "categorical",
+      "label": "Job Level",
+      "options": [
+        "Entry",
+        "Mid",
+        "Senior"
+      ],
+      "default": "Entry"
+    },
+    {
+      "name": "AI_Adoption_Level",
+      "type": "categorical",
+      "label": "Ai Adoption Level",
+      "options": [
+        "High",
+        "Low",
+        "Medium"
+      ],
+      "default": "Low"
+    }
+  ]
+}

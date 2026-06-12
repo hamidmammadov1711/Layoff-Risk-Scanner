@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ app_name }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/theme.css">
+</head>
+<body>
+  <div class="scanline" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="terminal-header">
+      <div class="prompt-line">
+        <span class="prompt">&gt;</span>
+        <span class="title">LAYOFF_RISK_SCANNER</span>
+        <span class="version">v{{ app_version }}</span>
+      </div>
+      <p class="subtitle">Workforce impact risk analysis terminal</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel form-panel" aria-labelledby="form-heading">
+        <div class="panel-head">
+          <h2 id="form-heading">// INPUT_VECTOR</h2>
+          <button type="button" id="reset-btn" class="ghost-btn">reset</button>
+        </div>
+        <form id="predict-form" novalidate>
+          <div id="feature-fields" class="feature-grid">
+            <p class="loading-text">Loading feature schema...</p>
+          </div>
+          <div class="actions">
+            <button type="submit" id="submit-btn" class="primary-btn" disabled>
+              <span class="btn-label">RUN ANALYSIS</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel result-panel" aria-labelledby="result-heading">
+        <div class="panel-head">
+          <h2 id="result-heading">// OUTPUT_STREAM</h2>
+          <span id="status-badge" class="status-badge idle">idle</span>
+        </div>
+        <div id="result-content" class="result-content">
+          <div class="placeholder">
+            <span class="cursor" aria-hidden="true">_</span>
+            <p>Submit employee metrics to generate layoff risk prediction.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Secure demo mode</span>
+      <span id="request-id">request: —</span>
+    </footer>
+  </div>
+  <script src="/static/js/app.js" defer></script>
+</body>
+</html>
